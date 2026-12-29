@@ -1,8 +1,16 @@
-# Progressive Language-guided Visual Learning for Multi-Task Visual Grounding
+# Progressive Language-Guided Visual Learning for Multi-Task Visual Grounding
 
-Paper Link [ArXiv](https://arxiv.org/abs/2504.16145).
+Official implementation of **Progressive Language-Guided Visual Learning (PLVL)**, a framework for multi-task visual grounding.
 
-### Install
+**Paper:** [Pattern Recognition (ScienceDirect)](https://www.sciencedirect.com/science/article/pii/S0031320326020807) · [arXiv preprint](https://arxiv.org/abs/2504.16145)
+
+### Method Overview
+
+PLVL encodes the image and referring expression with visual and language backbones, then progressively exchanges information through cross-modal interaction blocks. The resulting language-guided visual representations support localization and mask prediction.
+
+![PLVL method framework](images/method.png)
+
+### Installation
 ```
 conda create -n plvl Python=3.8
 conda activate plvl
@@ -11,12 +19,12 @@ pip install -r requirements.txt
 ```
 
 ### Data Preparation
-1.You can download the images from the original source and place them in `./image_data` folder:
+1. Download the images from their original sources and place them under `./image_data`:
 - RefCOCO/RefCOCO+/RefCOCOg
 - Flickr30K Entities
 - Visual Genome
 
-Finally, the `./image_data` folder will have the following structure:
+The `./image_data` folder should have this structure:
 
 ```angular2html
 |-- ln_data
@@ -25,14 +33,14 @@ Finally, the `./image_data` folder will have the following structure:
    |-- visual-genome
 ```
 
-2.Download data labels [here](https://hkustconnect-my.sharepoint.com/:u:/g/personal/wchendb_connect_ust_hk/EbiPljj4dx5Ns-tAf3zR8_UBxiuM7kRh2VHKPoI6q58TcQ?e=WleUng) and place them in `./mask_data` folder
+2. Download the data labels [here](https://hkustconnect-my.sharepoint.com/:u:/g/personal/wchendb_connect_ust_hk/EbiPljj4dx5Ns-tAf3zR8_UBxiuM7kRh2VHKPoI6q58TcQ?e=WleUng) and place them in `./mask_data`.
 
 ### Pretrained Checkpoints
-Download the following checkpoints and place them in the `./checkpoints` folder.
+Download the following checkpoints and place them in `./checkpoints`:
 - [ViTDet](https://dl.fbaipublicfiles.com/detectron2/ViTDet/COCO/cascade_mask_rcnn_vitdet_b/f325358525/model_final_435fa9.pkl)
 - [bert-base-uncased](https://huggingface.co/bert-base-uncased)
 
-### Training
+### Training and Evaluation
 
 1.  Training and Evaluation on RefCOCOg. 
     ```
@@ -67,7 +75,7 @@ Download the following checkpoints and place them in the `./checkpoints` folder.
                 --is_res --is_rec \
                 --ca_block_indexes 2 5 8 11 \
                 --model_name ${MODEL_NAME} \
-                --backbone ${}BACKBONE} \
+                --backbone ${BACKBONE} \
                 --dataset ${DATASET} \
                 --eval_set ${item_datatset} \
                 --device cuda \
@@ -78,7 +86,7 @@ Download the following checkpoints and place them in the `./checkpoints` folder.
 
     ```
     
-    Please refer to [train.sh](train.sh) for training commands on other datasets.
+    See [train.sh](train.sh) for training commands on the other datasets.
 
 2. For the pretraining result, first use the following command to pretrain model on the mixed dataset. Then use the following command to fine-tune on mixed RefCOCO series datasets. 
     ```
@@ -118,27 +126,25 @@ Download the following checkpoints and place them in the `./checkpoints` folder.
         --output_dir $OUTPUT \
         --pretrain outputs/mixed_pretrain/PLVL/checkpoint.pth
     ```
-    Please refer to [train_mix.sh](train_mix.sh) for training commands on other datasets.
+    See [train_mix.sh](train_mix.sh) for training commands on the other datasets.
 
-### Our checkpoints
+### Checkpoints
 
-Our checkpoints are available at [百度网盘](https://pan.baidu.com/s/1ebbYBOxJZDojEAz9bjiieQ?pwd=gw75).
+Our checkpoints are available from [Baidu Netdisk](https://pan.baidu.com/s/1ebbYBOxJZDojEAz9bjiieQ?pwd=gw75).
 
 ## Acknowledgement
 
-Our model is related to [EEVG](https://github.com/chenwei746/EEVG), [UVLTrack](https://github.com/OpenSpaceAI/UVLTrack), [ViTDet](https://github.com/ViTAE-Transformer/ViTDet). Thanks for their great work!
+PLVL builds on ideas and components from [EEVG](https://github.com/chenwei746/EEVG), [UVLTrack](https://github.com/OpenSpaceAI/UVLTrack), and [ViTDet](https://github.com/ViTAE-Transformer/ViTDet). We thank the authors for making their work available.
 
 ## Citation
-If our work is useful for your research, please consider cite:
+If you find this work useful, please cite the published paper:
 ```
-@misc{wang2025progressivelanguageguidedvisuallearning,
-      title={Progressive Language-guided Visual Learning for Multi-Task Visual Grounding}, 
-      author={Jingchao Wang and Hong Wang and Wenlong Zhang and Kunhua Ji and Dingjiang Huang and Yefeng Zheng},
-      year={2025},
-      eprint={2504.16145},
-      archivePrefix={arXiv},
-      primaryClass={cs.CV},
-      url={https://arxiv.org/abs/2504.16145}, 
+@article{wang2026progressivelanguageguidedvisuallearning,
+  title   = {Progressive Language-guided Visual Learning for Multi-Task Visual Grounding},
+  author  = {Wang, Jingchao and Wang, Hong and Zhang, Wenlong and Ji, Kunhua and Huang, Dingjiang and Zheng, Yefeng},
+  journal = {Pattern Recognition},
+  year    = {2026},
+  url     = {https://www.sciencedirect.com/science/article/pii/S0031320326020807}
 }
 ```
 
